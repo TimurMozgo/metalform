@@ -29,7 +29,7 @@ let orders=[];
 const intro=(title,description='')=>`<div class="intro"><h1 class="section-title">${title}</h1>${description?`<p>${description}</p>`:''}</div>`;
 const storageNote=()=>'';
 function catalog(){const shown=allProducts().filter(p=>category==='Усі вироби'||p.category===category);return `<main class="page catalog">${intro('Каталог виробів','Готові рішення та популярні вироби<br>на замовлення')}<div class="chips" aria-label="Категорії">${categories.map(c=>`<button class="chip ${category===c?'active':''}" data-action="category" data-value="${c}" aria-pressed="${category===c}">${c}</button>`).join('')}</div><div class="product-grid">${shown.map(p=>`<button class="product-card" data-action="product" data-id="${esc(p.id)}" aria-label="Відкрити ${esc(p.name)}"><img src="${esc(p.image)}" alt="${esc(p.name)}"><div class="card-info"><h2>${esc(p.name)}</h2><p>${esc(p.material)}</p><div class="card-bottom"><strong>${p.quoteOnly?'За розрахунком':money(p.price)}</strong><span class="card-open" aria-hidden="true">${icon('plus')}</span></div></div></button>`).join('')}</div>${!shown.length?'<p class="empty">У цій категорії ще немає виробів.</p>':''}</main>`;}
-const options=(values,selected,placeholder)=>`${placeholder?`<option value="" disabled hidden>${placeholder}</option>`:''}${values.map(v=>`<option value="${esc(v)}" ${v===selected?'selected':''}>${esc(v)}</option>`).join('')}`;
+const options=(values,selected,placeholder)=>`${placeholder?`<option value="" disabled hidden ${!selected?'selected':''}>${placeholder}</option>`:''}${values.filter(v=>v!=='').map(v=>`<option value="${esc(v)}" ${v===selected?'selected':''}>${esc(v)}</option>`).join('')}`;
 const field=(name,label,control)=>`<div class="field"><label for="${name}">${label}</label>${control}<p class="error" id="${name}-error" aria-live="polite"></p></div>`;
 const input=(name,value,attrs='')=>`<input id="${name}" name="${name}" value="${esc(value)}" aria-describedby="${name}-error" ${attrs}>`;
 const summaryRows=d=>[
@@ -151,11 +151,13 @@ function updateProductConfiguration(e){const el=e?.target;if(!el?.matches('#deta
 document.addEventListener('input',updateProductConfiguration);document.addEventListener('change',updateProductConfiguration);
 
 function showConfigurationWarning(){
+ const missingReference=document.querySelector('#detail-finish')?.value==='Своє покриття'&&!customFinishImage;
  const controls=[document.querySelector('#detail-material'),...[0,1,2].map(i=>document.querySelector('#dimension-'+i)),document.querySelector('#detail-quantity'),document.querySelector('#detail-finish')];
  let firstInvalid=null;
  controls.forEach(el=>{const invalid=!el.value||(el.type==='number'&&(!el.validity.valid||Number(el.value)<=0));el.setAttribute('aria-invalid',String(invalid));if(invalid&&!firstInvalid)firstInvalid=el;});
+ if(missingReference){firstInvalid=firstInvalid||document.querySelector('#custom-finish-file');document.querySelector('#custom-finish-error').textContent=tr('Прикріпіть приклад бажаного покриття.');}
  try{navigator.vibrate?.([100,60,100]);}catch{}
- openModal('<div class="configuration-warning-copy"><span class="warning-symbol" aria-hidden="true">!</span><h2>Налаштуйте свій виріб</h2><p>Оберіть матеріал і покриття, вкажіть розміри та кількість, щоб додати виріб до кошика.</p><button class="outline-button full" data-action="close-modal">Заповнити параметри</button></div>',{label:'Налаштуйте свій виріб',kind:'configuration-warning',onClose:()=>{const target=firstInvalid?.classList.contains('custom-select-native')?firstInvalid.nextElementSibling:firstInvalid;target?.scrollIntoView({behavior:'smooth',block:'center'});target?.focus({preventScroll:true});}});
+ openModal('<div class="configuration-warning-copy"><span class="warning-symbol" aria-hidden="true">!</span><h2>Налаштуйте свій виріб</h2><p>'+esc(tr(missingReference?'Прикріпіть приклад бажаного покриття.':'Оберіть матеріал і покриття, вкажіть розміри та кількість, щоб додати виріб до кошика.'))+'</p><button class="outline-button full" data-action="close-modal">Заповнити параметри</button></div>',{label:'Налаштуйте свій виріб',kind:'configuration-warning',onClose:()=>{const target=firstInvalid?.classList.contains('custom-select-native')?firstInvalid.nextElementSibling:firstInvalid;target?.scrollIntoView({behavior:'smooth',block:'center'});target?.focus({preventScroll:true});}});
 }
 
 let customFinishImage=null;
