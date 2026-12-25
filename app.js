@@ -1,4 +1,4 @@
-import {tr} from './language.js';
+import {tr} from './language.js?v=2';
 const app=document.querySelector('#app');
 const icons={menu:'M4 6h16M4 12h16M4 18h16',laser:'M12 2v12M4 9l5 7M20 9l-5 7M2 21h20M6 19l3-1M18 19l-3-1M12 17v3',paint:'M3 21l5-10 4 2-5 9M8 11l3-5 8-3 2 4-10 5M18 10h1M21 12h1M18 14h1',tag:'M14 3a4 4 0 1 1 3 7M12 7l6 6-9 10-7-7 7-9zM12 11h.01',gift:'M3 9h18v5H3zM5 14v8h14v-8M12 9v13M12 9C1 9 5-2 12 9zM12 9c11 0 7-11 0 0z',close:'M6 6l12 12M18 6L6 18',plus:'M12 4v16M4 12h16',file:'M6 2h8l5 5v15H6zM14 2v6h5M9 13h7M9 17h7',layers:'M2 8l10-6 10 6-10 6zM2 13l10 6 10-6M2 18l10 6 10-6',upload:'M6 18H5a4 4 0 0 1-1-8 8 8 0 0 1 15-1 5 5 0 0 1 0 10h-1M12 21V10M8 14l4-4 4 4',person:'M16 6a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 22v-3a8 8 0 0 1 16 0v3',phone:'M6 2l4 5-3 3c2 4 4 6 7 7l3-3 5 4c-1 6-6 6-12 0S0 5 6 2',size:'M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5',chevron:'M9 5l7 7-7 7',check:'M4 12l5 5L20 6'};
 const icon=(name)=>`<svg viewBox="0 0 24 24" aria-hidden="true">${(icons[name]||icons.file).split(/(?=M)/).map(d=>`<path d="${d}"/>`).join('')}</svg>`;
