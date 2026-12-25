@@ -69,3 +69,5 @@
 .footer-credit a{color:inherit;transition:color 180ms ease}.footer-credit a:hover,.footer-credit a:focus-visible{color:#f0c467;text-decoration:underline;text-underline-offset:4px}
 /* Prevent iOS automatic focus zoom while keeping pinch zoom available. */
 @media(max-width:767px){input,select,textarea,.dimension-inputs input,.detail-dimensions input,.product-copy input,.select-trigger{font-size:16px}}
+/* Contain horizontal overscroll without disabling accessible page zoom. */
+html,body{max-width:100%;overflow-x:clip;overscroll-behavior-x:none}#app,#overlays{max-width:100%}.modal,.modal-content,.product-copy{min-width:0}.modal-content{overscroll-behavior-x:none}.chips,.thumbnails{overscroll-behavior-x:contain}
